@@ -1,0 +1,34 @@
+Signal Desk | MD Sofi Sameer
+English, synthetic narration
+
+0:00   Which news stories deserve a sales follow-up?
+
+0:02   Sameer built Signal Desk to help a sales team make that call.
+
+0:06   In one run, n8n collected 399 entries from nine news feeds.
+
+0:12   Removing duplicate links left 397 unique articles.
+
+0:17   Here's the catch. The workflow sampled just one article per feed.
+
+0:21   One story appeared twice. So nine evaluations covered only eight unique articles.
+
+0:26   Gemini looked for a named buyer, a relevant risk, and evidence in the story.
+
+0:31   One signal passed all the checks.
+
+0:33   A court report named India's National Highways Authority in a contract dispute.
+
+0:38   That was a reason to investigate, not proof of buying intent.
+
+0:42   The workflow searched a service document stored in Supabase and retrieved four passages.
+
+0:48   It suggested checking civil and commercial cases involving a project partner.
+
+0:53   The system prepared an email draft and created a HubSpot task.
+
+0:56   No decision maker was found, so the next step was contact research.
+
+1:01   The dashboard shows exactly where the process needs work.
+
+1:04   Next, remove duplicates before review, and measure how many more articles get evaluated.
