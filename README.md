@@ -4,6 +4,12 @@ I designed and implemented a go-to-market strategy for third-party risk services
 
 I automated the process from news collection to sales follow-up preparation and reporting. The workflow gives a sales rep the source, a suggested service and a draft to review. I built Power BI dashboards on the SQL reporting views to track how much of the news the workflow evaluated and which signals qualified.
 
+[![Open the first-person GTM project walkthrough](demo/video-preview.jpg)](demo/GTM-Walkthrough-First-Person.mp4)
+
+**[▶ Project walkthrough · 3 min 21 sec](demo/GTM-Walkthrough-First-Person.mp4)** · [Download the MP4](https://github.com/sameer-revops/end-to-end-gtm-engineering-and-revops/raw/refs/heads/main/demo/GTM-Walkthrough-First-Person.mp4)
+
+I follow a highway contract dispute from the original news article through buyer qualification, a HubSpot research task and the Power BI dashboard. The video includes captions and AI narration.
+
 [Read the GTM strategy](gtm-strategy/README.md) · [Explore the Smartlead plan](gtm-strategy/campaigns.md) · [Open the n8n workflow](n8n/sales.json) · [Inspect the SQL](sql) · [Download all files](https://github.com/sameer-revops/end-to-end-gtm-engineering-and-revops/archive/refs/heads/main.zip)
 
 ## GTM strategy and execution
