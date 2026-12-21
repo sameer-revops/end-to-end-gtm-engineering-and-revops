@@ -1,0 +1,321 @@
+{
+  "name": "Sales",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "latest_run",
+        "columns": [
+          {
+            "name": "captured_ist",
+            "sourceColumn": "captured_ist",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "dd MMM yyyy HH:mm"
+          },
+          {
+            "name": "evaluated",
+            "sourceColumn": "evaluated",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "execution_id",
+            "sourceColumn": "execution_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "feed_entries",
+            "sourceColumn": "feed_entries",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "qualified",
+            "sourceColumn": "qualified",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "rejected",
+            "sourceColumn": "rejected",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "tasks_created",
+            "sourceColumn": "tasks_created",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "unique_urls",
+            "sourceColumn": "unique_urls",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "validated_drafts",
+            "sourceColumn": "validated_drafts",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "latest_run",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(type table [captured_ist = datetime, evaluated = Int64.Type, execution_id = text, feed_entries = Int64.Type, qualified = Int64.Type, rejected = Int64.Type, tasks_created = Int64.Type, unique_urls = Int64.Type, validated_drafts = Int64.Type], {})"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "latest_feeds",
+        "columns": [
+          {
+            "name": "feed_entries",
+            "sourceColumn": "feed_entries",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "feed_name",
+            "sourceColumn": "feed_name",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unique_urls",
+            "sourceColumn": "unique_urls",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "latest_feeds",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(type table [feed_entries = Int64.Type, feed_name = text, unique_urls = Int64.Type], {})"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "feed_summary",
+        "columns": [
+          {
+            "name": "captured_at",
+            "sourceColumn": "captured_at",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "dd MMM yyyy HH:mm"
+          },
+          {
+            "name": "execution_id",
+            "sourceColumn": "execution_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "feed_entries",
+            "sourceColumn": "feed_entries",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "feed_name",
+            "sourceColumn": "feed_name",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unique_urls",
+            "sourceColumn": "unique_urls",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "feed_summary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(type table [captured_at = datetime, execution_id = text, feed_entries = Int64.Type, feed_name = text, unique_urls = Int64.Type], {})"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "run_summary",
+        "columns": [
+          {
+            "name": "captured_at",
+            "sourceColumn": "captured_at",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "dd MMM yyyy HH:mm"
+          },
+          {
+            "name": "company_observations",
+            "sourceColumn": "company_observations",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "contacts_selected",
+            "sourceColumn": "contacts_selected",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "coverage_pct",
+            "sourceColumn": "coverage_pct",
+            "dataType": "double",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "evaluated",
+            "sourceColumn": "evaluated",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "execution_id",
+            "sourceColumn": "execution_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "feed_entries",
+            "sourceColumn": "feed_entries",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "qualification_pct",
+            "sourceColumn": "qualification_pct",
+            "dataType": "double",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "qualified",
+            "sourceColumn": "qualified",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "rejected",
+            "sourceColumn": "rejected",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "tasks_created",
+            "sourceColumn": "tasks_created",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "unique_urls",
+            "sourceColumn": "unique_urls",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "validated_drafts",
+            "sourceColumn": "validated_drafts",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "run_summary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(type table [captured_at = datetime, company_observations = Int64.Type, contacts_selected = Int64.Type, coverage_pct = number, evaluated = Int64.Type, execution_id = text, feed_entries = Int64.Type, qualification_pct = number, qualified = Int64.Type, rejected = Int64.Type, tasks_created = Int64.Type, unique_urls = Int64.Type, validated_drafts = Int64.Type], {})"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "service_summary",
+        "columns": [
+          {
+            "name": "avg_passages",
+            "sourceColumn": "avg_passages",
+            "dataType": "double",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "captured_at",
+            "sourceColumn": "captured_at",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "dd MMM yyyy HH:mm"
+          },
+          {
+            "name": "execution_id",
+            "sourceColumn": "execution_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "recommended_service",
+            "sourceColumn": "recommended_service",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_reason",
+            "sourceColumn": "review_reason",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "service_match",
+            "sourceColumn": "service_match",
+            "dataType": "boolean",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "signals",
+            "sourceColumn": "signals",
+            "dataType": "int64",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "service_summary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(type table [avg_passages = number, captured_at = datetime, execution_id = text, recommended_service = text, review_reason = text, service_match = logical, signals = Int64.Type], {})"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

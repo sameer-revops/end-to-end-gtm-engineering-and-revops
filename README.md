@@ -1,46 +1,56 @@
-# Signal Desk · From news to a sales task
+# Signal Desk | Sales signal automation
 
-**MD Sofi Sameer | Sales operations & GTM automation**
+I built Signal Desk to answer a question I kept running into in sales research. When a supplier makes the news, which buyer has a reason to act?
 
-Which news stories warrant a rep's attention? I built a prototype that checks for a named buyer and supporting evidence before it suggests a service or creates a follow-up task.
+The workflow looks for a named buyer and a supporting quote. It checks the service catalogue before drafting a follow-up and can assign a HubSpot task for a rep to review.
 
-[One-page results](results.pdf) · [Reproduce the metrics](metrics.sql) · [Video transcript](transcript.txt)
+[Open the n8n workflow](n8n/sales.json) · [Explore the Power BI source](power-bi/SalesDirect) · [Inspect the SQL](sql) · [Download all files](https://github.com/sameer-revops/signal-desk-gtm-automation/archive/refs/heads/main.zip)
 
-![Signal Desk dashboard showing nine evaluations and one qualified signal](dashboard.png)
+![Signal Desk Power BI layout with illustrative values from a recorded run](power-bi/Layouts/Preview.png)
 
-Download and open `index.html` in a browser. It runs offline. Select a feed, filter for evaluated articles, or export the filtered records as CSV. The article IDs in this demo replace source URLs. No account is required.
+*Illustrative Power BI preview using a prior test run. The DirectQuery projects contain no saved sales records.*
 
-## What happened in one run
+## What I learned from one run
 
-On 21 December 2026, nine feeds produced **399 entries covering 397 unique URLs**. The test evaluated one item per feed. Two feeds returned the same survey, so the nine evaluations covered **eight distinct articles (2.02%)**. One evaluation qualified. That is 11.11% of evaluations, not an estimate of model accuracy, buyer conversion or sales.
+Nine feeds returned 399 entries and 397 unique URLs. The workflow sampled one entry per feed. Two feeds selected the same article, so only eight distinct articles were evaluated. That gives **2.02% coverage**. One of nine evaluations qualified. That percentage describes this sample and cannot establish model accuracy or conversion.
 
-A news item about NHAI and a highway contract dispute passed the evidence checks. Four passages from a due diligence service document supported a litigation-check recommendation. The system produced one draft and one HubSpot task for contact research. It did not identify a decision maker. The run does not establish purchase intent, an email send, a customer relationship or revenue.
+The qualified story concerned a highway contract dispute. Four service passages supported a litigation-check recommendation. The workflow prepared a draft and a contact research task. No decision maker was identified. My next change would be to remove duplicate URLs before sampling and compare coverage using the same number of model calls.
 
-## How the workflow works
+## Workflow
 
 ```mermaid
 flowchart TD
   A[Nine RSS feeds] --> B[n8n and Google Sheets]
-  B --> C[Select one item per feed]
-  C --> D[Gemini extracts buyer and evidence]
-  D --> E{Buyer and evidence qualify?}
-  E -->|No| F[Record rejection]
-  E -->|Yes| G[Check domain and look for a contact in Clay]
-  G --> H[Retrieve service passages from Supabase]
-  I[Service document and embeddings] --> H
-  H --> J{Draft supported by evidence?}
+  B --> C[Gemini extracts a buyer and quote]
+  C --> D{Evidence qualifies?}
+  D -->|No| E[Record rejection]
+  D -->|Yes| F[Check domain and search Clay when available]
+  F --> G[Retrieve service passages]
+  H[Google Drive PDF] --> I[Gemini embeddings and Supabase pgvector]
+  I --> G
+  G --> J{Draft supported?}
   J -->|No| K[Manual review]
-  J -->|Yes| L[HubSpot follow-up task]
+  J -->|Yes, owner configured| L[HubSpot task]
+  B -. Run analytics .-> M[PostgreSQL]
+  M --> N[Power BI]
 ```
 
-The test used a 60-second pause before the eighth extraction. Results were exported to PostgreSQL. The published dashboard is an offline snapshot of the payload acknowledged by the database writer. A separate Power BI DirectQuery report was prepared but live refresh was not verified. The public dashboard works independently.
+## Open the project
 
-## Verify the numbers
+Download and extract the complete repository. Keep each `Sales.pbip` together with its own `Sales.Report` and `Sales.SemanticModel` folders.
 
-Run `metrics.sql` in a scratch PostgreSQL or SQLite query window. The read-only query contains its own anonymized inputs and needs no connection to my database. Expect 399 entries, 397 distinct IDs, nine evaluations, eight distinct IDs evaluated, one qualified and eight rejected. The two feeds sharing the survey are tenders and outsourcing. Only the survey was evaluated twice.
+| Power BI project | Pages | Use |
+| --- | ---: | --- |
+| [Sales Direct](power-bi/SalesDirect) | 4 | Start here for latest run, news sources, service matching and run history |
+| [Signal Desk](power-bi/Layouts/SignalDesk) | 3 | Alternative layout for signals, run performance and service matching |
+| [Overview](power-bi/Layouts/Overview) | 1 | Latest run and latest feeds only |
+| [Sales Visuals](power-bi/SalesVisuals) | 3 | Reusable visuals with empty local tables |
 
-The next experiment would deduplicate before sampling and compare distinct review coverage at a fixed model-request budget. A human-labelled evaluation set would be required to measure precision.
+1. In a fresh PostgreSQL test database, review and run [Sales_Analytics.sql](sql/Sales_Analytics.sql). It creates the sales tables, import function and five analytics views. [Check-views.sql](power-bi/SalesDirect/Check-views.sql) checks the view columns and latest totals. Fresh views start empty.
+2. For service retrieval, use a Supabase test project with [Service_documents.sql](sql/Service_documents.sql). Both embedding nodes must produce the same 3,072 dimensions. Use a service document you have permission to process.
+3. Import [sales.json](n8n/sales.json) into n8n. The export is inactive. Connect your own Google Sheets, Google Drive, Gemini, Supabase, PostgreSQL, Clay and HubSpot credentials in n8n. Use a test CRM. Manual runs can write records and consume API credits.
+4. Replace `YOUR_SPREADSHEET_ID` and `YOUR_SERVICE_PDF_ID` in the respective nodes. Create an **Articles** tab with article_url, headline, published_at, summary, signal_type, feed_name and review_status. Create a **Signals** tab with buyer_company, india_connection, service_fit, evidence_quote and artical_url. The spelling `artical_url` matches the original mapping.
+5. Load the PDF once and check retrieval before running sales collection. Leave `HUBSPOT_OWNER_ID` blank in **Prepare Signal for Rep Handoff** until you intend to enable CRM writes. Then set a test owner ID. Check the PostgreSQL import and review the latest run.
+6. In the selected DirectQuery project's `Sales.SemanticModel/model.bim`, replace every `reporting.example.invalid:5432` with your host and port. Adjust the database name if necessary. Open the PBIP in Power BI Desktop and authenticate with a read-only reporting account. Refresh and compare with `analytics.latest_run`.
 
-## Public scope
-
-This is a portfolio demonstration. All article IDs are local labels. Live workflows, document contents, full article feeds, customer data, contact records, private endpoints and credentials are excluded. The example refers to a public news event, without implying endorsement. The video uses synthetic narration. Dashboard typeface: DM Sans, with its open font licence embedded.
+The export omits credential bindings, private file identifiers, owner IDs, live endpoints specific to my accounts and historical records. The workflow graph and Power BI file references were checked offline. Live integration tests and Windows rendering require a configured environment.

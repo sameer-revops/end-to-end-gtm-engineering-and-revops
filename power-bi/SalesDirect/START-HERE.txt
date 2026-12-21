@@ -1,0 +1,63 @@
+PUBLIC TEMPLATE
+Before opening, replace reporting.example.invalid:5432 in Sales.SemanticModel/model.bim with your PostgreSQL host and port. Adjust the database name if needed. Use your own read-only login in Desktop. The original setup notes below assume the analytics views already exist.
+
+SALES DIRECT  |  Power BI Desktop on Windows
+-------------------------------------------
+1. Extract the entire ZIP to a local folder, for example C:\BI.
+   Keep Sales.pbip, Sales.Report and Sales.SemanticModel together.
+   Open Sales.pbip (Windows may hide the extension and show only Sales).
+   If necessary open Sales.Report\definition.pbir in current Power BI Desktop.
+   This is a separate report. Keep your existing working report as a backup.
+
+2. Use your existing PostgreSQL login when Power BI asks for credentials.
+   Server    reporting.example.invalid:5432
+   Database  postgres
+   Method    Database
+   Use the session-pooler user for the correct Supabase project and its
+   database password. Keep encryption and certificate checks enabled.
+   The pooler hostname is shared. Confirm the project reference in the
+   username against Supabase > Connect > Session pooler.
+   No keys or passwords are included. Power BI may reuse saved sign-in details.
+
+3. Select Home > Refresh. The five analytics views are already mapped.
+   Skip Get Data and Navigator. No manual DAX, new database objects or
+   extra n8n runs are needed. Use the page tabs along the bottom.
+   Save your own copy in Desktop with File > Save As.
+
+4. Check the first page. The bottom row shows execution_id and captured_ist.
+   In Supabase SQL Editor run SELECT * FROM analytics.latest_run;
+   The ID, time and counts should agree for the same run with no filters.
+   Optional Check-views.sql contains read-only checks. The SQL Editor can
+   run as a different role from the Power BI connection.
+   Refresh queries what the database already contains. It never starts n8n.
+
+REPORT GUIDE
+Latest run        latest_run and latest_feeds. Feed entries can include the
+                  same URL in multiple feeds. Rates use evaluated articles.
+News sources      feed_summary across imports, with latest_feeds separately.
+Service matching  service_summary. Match share is matched signals divided by
+                  all signals. Missing decisions count as pending, and a
+                  match is a recommendation, not a sale or proof of accuracy.
+Run history       run_summary. Each run is a snapshot. A URL can occur again.
+                  SQL percentages are already on a 0 to 100 scale. The
+                  overall rate uses total qualified divided by total evaluated.
+
+The five views remain independent because their row granularity differs.
+A selection on a historical feed chart does not filter the latest-run panel.
+All 37 original fields retain their source names. Five extra measures supply
+ratios and decision totals. The project contains no cached or dummy data.
+
+TROUBLESHOOTING
+A missing table or key error usually means a different project, a missing
+view, or insufficient read access. Verify schema analytics and permissions
+for your database login on all five views. Do not run the setup SQL again.
+If the pooler endpoint has changed, confirm the new endpoint in Supabase
+and use Power BI Data source settings to change the source, if supported.
+For a login prompt use the same credentials as your connected report.
+If Desktop rejects the format, update Power BI Desktop and check its Power BI
+Project and enhanced report format options if shown. Record the error text,
+without passwords, before troubleshooting.
+
+Checks completed offline on the project structure, field bindings, source
+names and report formats. Live authentication, DAX execution and screen
+rendering need Power BI Desktop with access to your Supabase database.
