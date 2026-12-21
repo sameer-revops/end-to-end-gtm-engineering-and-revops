@@ -1,10 +1,20 @@
-# Signal Desk | Sales signal automation
+# End-to-End GTM Strategy, Engineering & Revenue Operations
 
-I built Signal Desk to answer a question I kept running into in sales research. When a supplier makes the news, which buyer has a reason to act?
+I designed and implemented a go-to-market strategy for third-party risk services in India. The starting question was simple. **When a supplier makes the news, which buyer has a reason to act?**
 
-The workflow looks for a named buyer and a supporting quote. It checks the service catalogue before drafting a follow-up and can assign a HubSpot task for a rep to review.
+I automated the process from news collection to sales follow-up preparation and reporting. The workflow gives a sales rep the source, a suggested service and a draft to review. I built Power BI dashboards on the SQL reporting views to track how much of the news the workflow evaluated and which signals qualified.
 
-[Open the n8n workflow](n8n/sales.json) · [Inspect the SQL](sql) · [Download all files](https://github.com/sameer-revops/signal-desk-gtm-automation/archive/refs/heads/main.zip)
+[Open the n8n workflow](n8n/sales.json) · [Inspect the SQL](sql) · [Download all files](https://github.com/sameer-revops/end-to-end-gtm-engineering-and-revops/archive/refs/heads/main.zip)
+
+## GTM strategy and execution
+
+| Decision | How I implemented it |
+| --- | --- |
+| Which accounts should we prioritise? | Look for an India-linked buyer affected by a supplier event. A mention of the supplier alone is insufficient. |
+| What makes a signal worth pursuing? | Use Gemini to extract the buyer and a supporting quote from the article. Check that the event relates to a service we offer. |
+| What should the rep pitch? | Use retrieval-augmented generation (RAG) to find relevant passages in the service catalogue stored in Supabase and ground the outreach draft in those passages. |
+| Who should follow up? | Use n8n, API integrations and the Model Context Protocol (MCP) to coordinate Clay research and HubSpot company matching. Route the task to the configured rep for review. |
+| Where can we improve? | Compare unique articles, evaluations and qualified signals in Power BI. Investigate duplicate coverage before increasing the number of model calls. |
 
 ## What I learned from one run
 
@@ -29,7 +39,20 @@ flowchart TD
   J -->|Yes, owner configured| L[HubSpot task]
   B -. Run analytics .-> M[PostgreSQL]
   M --> N[SQL reporting views]
+  N --> O[Power BI dashboards]
 ```
+
+## Revenue operations and Power BI automation
+
+I used SQL to write workflow results to PostgreSQL and built Power BI dashboards as part of the reporting automation. Each successful import updates the data available through the reporting views. When Power BI refreshes, the dashboards pick up those results without a separate spreadsheet export.
+
+| Reporting question | PostgreSQL views |
+| --- | --- |
+| How did the latest run compare with previous runs? | `analytics.latest_run` and `analytics.run_summary` |
+| Which feeds contributed signals? | `analytics.latest_feeds` and `analytics.feed_summary` |
+| Which services did the workflow recommend? | `analytics.service_summary` |
+
+The public repository includes the n8n workflow and SQL scripts. The Power BI report files and refresh configuration are separate. To recreate the reporting step, connect Power BI to the PostgreSQL views above and compare the latest run totals with the n8n execution.
 
 ## Open the project
 
