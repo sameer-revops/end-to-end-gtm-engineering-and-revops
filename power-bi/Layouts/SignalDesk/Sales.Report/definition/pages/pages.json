@@ -1,9 +1,0 @@
-{
-  "pageOrder": [
-    "e0000000000000000001",
-    "e0000000000000000002",
-    "e0000000000000000003"
-  ],
-  "activePageName": "e0000000000000000001",
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json"
-}
